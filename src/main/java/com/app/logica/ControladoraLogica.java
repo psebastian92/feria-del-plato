@@ -1,165 +1,178 @@
 package com.app.logica;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import com.app.persistencia.ControladoraPersistencia;
 
 public class ControladoraLogica {
 
-    // Se encarga de interactuar con la base de datos
-    private ControladoraPersistencia controlPersis = new ControladoraPersistencia();
+	// Se encarga de interactuar con la base de datos
+	private ControladoraPersistencia controlPersis = new ControladoraPersistencia();
 
-    // ====================================================
-    // ======= CLIENTE =======
-    // ====================================================
+	// ====================================================
+	// ======= CLIENTE =======
+	// ====================================================
 
-    public void crearCliente(Cliente cli) throws Exception {
-        if (cli == null) {
-            throw new Exception("El cliente no puede ser nulo.");
-        }
-        if (cli.getNombre() == null || cli.getNombre().isEmpty()) {
-            throw new Exception("Debe ingresar el nombre del cliente.");
-        }
-        if (cli.getApellido() == null || cli.getApellido().isEmpty()) {
-            throw new Exception("Debe ingresar el apellido del cliente.");
-        }
-        if (cli.getEdad() < 10 || cli.getEdad() > 100) {
-            throw new Exception("La edad del cliente debe estar entre 10 y 100 años.");
-        }
-        if (cli.getRol() == null || cli.getRol().isEmpty()) {
-            throw new Exception("Debe indicar el rol del cliente (Alumno, Profesor, Directivo, etc.).");
-        }
+	public void crearCliente(Cliente cli) throws Exception {
+		if (cli == null) {
+			throw new Exception("El cliente no puede ser nulo.");
+		}
+		if (cli.getNombre() == null || cli.getNombre().isEmpty()) {
+			throw new Exception("Debe ingresar el nombre del cliente.");
+		}
+		if (cli.getApellido() == null || cli.getApellido().isEmpty()) {
+			throw new Exception("Debe ingresar el apellido del cliente.");
+		}
+		if (cli.getTelefono() == null || cli.getTelefono().isEmpty()) {
+			throw new Exception("Debe ingresar un teléfono.");
+		} else {
+			// Se espera el formato de 10 dígitos (Cód. Área + N° Abonado), sin prefijos (0,
+			// 15, +549).
+			// Limpiamos la cadena de cualquier caracter no numérico (espacios, guiones,
+			// etc.) para la validación.
+			String telefonoLimpio = cli.getTelefono().replaceAll("[^0-9]", "");
 
-        // Validación extra: si es alumno, debe indicar el curso
-        if (cli.getRol().equalsIgnoreCase("Alumno") &&
-            (cli.getDetalle() == null || cli.getDetalle().isEmpty())) {
-            throw new Exception("Debe indicar el curso del alumno.");
-        }
+			// Validamos que la cadena resultante tenga exactamente 10 dígitos.
+			if (!telefonoLimpio.matches("\\d{10}")) {
+				throw new Exception(
+						"El formato del teléfono es inválido. Debe contener exactamente 10 dígitos numéricos (Cód. de Área + N° Abonado).");
+			}
+		}
+		if (cli.getRol() == null || cli.getRol().isEmpty()) {
+			throw new Exception("Debe indicar el rol del cliente (Alumno, Profesor, Directivo, etc.).");
+		}
 
-        controlPersis.crearCliente(cli);
-    }
+		// Validación extra: si es alumno, debe indicar el curso
+		if (cli.getRol().equalsIgnoreCase("Alumno") && (cli.getDetalle() == null || cli.getDetalle().isEmpty())) {
+			throw new Exception("Debe indicar el curso del alumno.");
+		}
 
-    public Cliente buscarUnCliente(int id) {
-        return controlPersis.buscarCliente(id);
-    }
+		controlPersis.crearCliente(cli);
+	}
 
-    public List<Cliente> listarClientes() {
-        return controlPersis.buscarTodosLosClientes();
-    }
+	public Cliente buscarUnCliente(int id) {
+		return controlPersis.buscarCliente(id);
+	}
 
-    public void eliminarCliente(int id) throws Exception {
-        Cliente cli = controlPersis.buscarCliente(id);
-        if (cli == null) {
-            throw new Exception("No existe un cliente con ID " + id);
-        }
-        controlPersis.eliminarCliente(id);
-    }
+	public List<Cliente> listarClientes() {
+		return controlPersis.buscarTodosLosClientes();
+	}
 
-    public void editarCliente(Cliente cli) throws Exception {
-        Cliente existente = controlPersis.buscarCliente(cli.getId());
-        if (existente == null) {
-            throw new Exception("No existe un cliente con ID " + cli.getId());
-        }
+	public void eliminarCliente(int id) throws Exception {
+		Cliente cli = controlPersis.buscarCliente(id);
+		if (cli == null) {
+			throw new Exception("No existe un cliente con ID " + id);
+		}
+		controlPersis.eliminarCliente(id);
+	}
 
-        crearCliente(cli); // reutiliza validaciones
-        controlPersis.editarCliente(cli);
-    }
+	public void editarCliente(Cliente cli) throws Exception {
+		Cliente existente = controlPersis.buscarCliente(cli.getId());
+		if (existente == null) {
+			throw new Exception("No existe un cliente con ID " + cli.getId());
+		}
 
-    // ====================================================
-    // ======= PRODUCTO =======
-    // ====================================================
+		crearCliente(cli); // reutiliza validaciones
+		controlPersis.editarCliente(cli);
+	}
 
-    public void crearProducto(Producto prod) throws Exception {
-        if (prod == null) {
-            throw new Exception("El producto no puede ser nulo.");
-        }
-        if (prod.getNombre() == null || prod.getNombre().isEmpty()) {
-            throw new Exception("Debe ingresar un nombre para el producto.");
-        }
-        if (prod.getPrecio() <= 0) {
-            throw new Exception("El precio debe ser mayor a cero.");
-        }
-        if (prod.getTipo() == null || prod.getTipo().isEmpty()) {
-            throw new Exception("Debe indicar el tipo del producto (dulce, salado, bebida, etc.).");
-        }
+	// ====================================================
+	// ======= PRODUCTO =======
+	// ====================================================
 
-        controlPersis.crearProducto(prod);
-    }
+	public void crearProducto(Producto prod) throws Exception {
+		if (prod == null) {
+			throw new Exception("El producto no puede ser nulo.");
+		}
+		if (prod.getNombre() == null || prod.getNombre().isEmpty()) {
+			throw new Exception("Debe ingresar un nombre para el producto.");
+		}
+		if (prod.getPrecio() <= 0) {
+			throw new Exception("El precio debe ser mayor a cero.");
+		}
+		if (prod.getTipo() == null || prod.getTipo().isEmpty()) {
+			throw new Exception("Debe indicar el tipo del producto (dulce, salado, bebida, etc.).");
+		}
 
-    public Producto buscarUnProducto(int id) {
-        return controlPersis.buscarProducto(id);
-    }
+		controlPersis.crearProducto(prod);
+	}
 
-    public List<Producto> listarProductos() {
-        return controlPersis.buscarTodosLosProductos();
-    }
+	public Producto buscarUnProducto(int id) {
+		return controlPersis.buscarProducto(id);
+	}
 
-    public void eliminarProducto(int id) throws Exception {
-        Producto prod = controlPersis.buscarProducto(id);
-        if (prod == null) {
-            throw new Exception("No existe un producto con ID " + id);
-        }
-        controlPersis.eliminarProducto(id);
-    }
+	public List<Producto> listarProductos() {
+		return controlPersis.buscarTodosLosProductos();
+	}
 
-    public void editarProducto(Producto prod) throws Exception {
-        Producto existente = controlPersis.buscarProducto(prod.getId());
-        if (existente == null) {
-            throw new Exception("No existe un producto con ID " + prod.getId());
-        }
+	public void eliminarProducto(int id) throws Exception {
+		Producto prod = controlPersis.buscarProducto(id);
+		if (prod == null) {
+			throw new Exception("No existe un producto con ID " + id);
+		}
+		controlPersis.eliminarProducto(id);
+	}
 
-        crearProducto(prod); // valida nuevamente
-        controlPersis.editarProducto(prod);
-    }
+	public void editarProducto(Producto prod) throws Exception {
+		Producto existente = controlPersis.buscarProducto(prod.getId());
+		if (existente == null) {
+			throw new Exception("No existe un producto con ID " + prod.getId());
+		}
 
-    // ====================================================
-    // ======= PEDIDO =======
-    // ====================================================
+		crearProducto(prod); // valida nuevamente
+		controlPersis.editarProducto(prod);
+	}
 
-    public void crearPedido(Pedido ped) throws Exception {
-        if (ped == null) {
-            throw new Exception("El pedido no puede ser nulo.");
-        }
-        if (ped.getCliente() == null) {
-            throw new Exception("Debe seleccionar un cliente para el pedido.");
-        }
-        if (ped.getProducto() == null) {
-            throw new Exception("Debe seleccionar un producto para el pedido.");
-        }
-        if (ped.getCantidad() <= 0) {
-            throw new Exception("La cantidad debe ser mayor a 0.");
-        }
-        if (ped.getFecha() == null || ped.getFecha().isAfter(LocalDate.now())) {
-            throw new Exception("La fecha del pedido debe ser válida (no puede ser futura).");
-        }
+	// ====================================================
+	// ======= PEDIDO =======
+	// ====================================================
 
-        controlPersis.crearPedido(ped);
-    }
+	public void crearPedido(Pedido ped) throws Exception {
+		if (ped == null) {
+			throw new Exception("El pedido no puede ser nulo.");
+		}
+		if (ped.getCliente() == null) {
+			throw new Exception("Debe seleccionar un cliente para el pedido.");
+		}
+		if (ped.getProducto() == null) {
+			throw new Exception("Debe seleccionar un producto para el pedido.");
+		}
+		if (ped.getCantidad() <= 0) {
+			throw new Exception("La cantidad debe ser mayor a 0.");
+		}
+		if (ped.getFechaHora() == null || ped.getFechaHora().isAfter(LocalDateTime.now())) {
+		    throw new Exception("La fecha del pedido debe ser válida (no puede ser futura).");
+		}
 
-    public Pedido buscarUnPedido(int id) {
-        return controlPersis.buscarPedido(id);
-    }
 
-    public List<Pedido> listarPedidos() {
-        return controlPersis.buscarTodosLosPedidos();
-    }
+		controlPersis.crearPedido(ped);
+	}
 
-    public void eliminarPedido(int id) throws Exception {
-        Pedido ped = controlPersis.buscarPedido(id);
-        if (ped == null) {
-            throw new Exception("No existe un pedido con ID " + id);
-        }
-        controlPersis.eliminarPedido(id);
-    }
+	public Pedido buscarUnPedido(int id) {
+		return controlPersis.buscarPedido(id);
+	}
 
-    public void editarPedido(Pedido ped) throws Exception {
-        Pedido existente = controlPersis.buscarPedido(ped.getId());
-        if (existente == null) {
-            throw new Exception("No existe un pedido con ID " + ped.getId());
-        }
+	public List<Pedido> listarPedidos() {
+		return controlPersis.buscarTodosLosPedidos();
+	}
 
-        crearPedido(ped); // valida otra vez
-        controlPersis.editarPedido(ped);
-    }
+	public void eliminarPedido(int id) throws Exception {
+		Pedido ped = controlPersis.buscarPedido(id);
+		if (ped == null) {
+			throw new Exception("No existe un pedido con ID " + id);
+		}
+		controlPersis.eliminarPedido(id);
+	}
+
+	public void editarPedido(Pedido ped) throws Exception {
+		Pedido existente = controlPersis.buscarPedido(ped.getId());
+		if (existente == null) {
+			throw new Exception("No existe un pedido con ID " + ped.getId());
+		}
+
+		crearPedido(ped); // valida otra vez
+		controlPersis.editarPedido(ped);
+	}
 }

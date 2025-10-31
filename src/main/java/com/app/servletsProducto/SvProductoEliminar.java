@@ -18,7 +18,7 @@ public class SvProductoEliminar extends HttpServlet {
 			throws ServletException, IOException {
 		int id = Integer.parseInt(request.getParameter("id"));
 		try {
-			control.eliminarCancion(id);;
+			control.eliminarProducto(id);;
 		} catch (Exception e) {
 			request.setAttribute("error", e.getMessage());
 			request.getRequestDispatcher("vistas/error.jsp").forward(request, response);

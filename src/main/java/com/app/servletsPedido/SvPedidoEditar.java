@@ -2,6 +2,7 @@ package com.app.servletsPedido;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
@@ -82,7 +83,7 @@ public class SvPedidoEditar extends HttpServlet {
             pedido.setCliente(cliente);
             pedido.setProducto(producto);
             pedido.setCantidad(cantidad);
-            pedido.setFecha(LocalDate.parse(fechaStr, DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+            pedido.setFechaHora(LocalDateTime.parse(fechaStr, DateTimeFormatter.ofPattern("yyyy-MM-dd")));
 
             // 4️⃣ Guardar cambios
             control.editarPedido(pedido);

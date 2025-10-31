@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.app.logica.Cliente;
 import com.app.logica.Pedido;
+import com.app.logica.Producto;
 import com.app.logica.ControladoraLogica;
 
 import jakarta.servlet.ServletException;
@@ -13,40 +14,28 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@WebServlet(name = "SvCancionCrear", urlPatterns = {"/SvCancionCrear"})
+@WebServlet(name = "SvProductoCrear", urlPatterns = {"/SvProductoCrear"})
 public class SvProductoCrear extends HttpServlet {
     private static final long serialVersionUID = 1L;
-    
     ControladoraLogica control = new ControladoraLogica();
 
-    // 🔹 Mostrar lista de canciones
-    @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        List<Cliente> listaArtistas = control.listarArtistas();
-        request.setAttribute("listaArtistas", listaArtistas);
-        request.getRequestDispatcher("vistas/crearCancion.jsp").forward(request, response);
-    }
-
-    // 🔹 Crear una nueva cancion
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String titulo = request.getParameter("titulo");
-        float duracion = Float.parseFloat(request.getParameter("duracion")); 
-        int anio = Integer.parseInt(request.getParameter("anio"));
-        int idArtista = Integer.parseInt(request.getParameter("artista_id"));
-        
-        Cliente artista = control.buscarUnArtista(idArtista);
-        Pedido nuevaCancion = new Pedido(titulo, duracion, anio);
-        nuevaCancion.setArtista(artista);
+
+        String nombre = request.getParameter("nombre");
+        double precio = Double.parseDouble(request.getParameter("precio"));
+        String tipo = request.getParameter("tipoProducto");
 
         try {
-            control.crearCancion(nuevaCancion);
-            response.sendRedirect("SvCancionListar"); // redirige al listado
+            Producto prod = new Producto(nombre, precio, tipo);
+            control.crearProducto(prod);
+            response.sendRedirect("SvProductoListar");
         } catch (Exception e) {
             request.setAttribute("error", e.getMessage());
             request.getRequestDispatcher("vistas/error.jsp").forward(request, response);
         }
     }
 }
+
+

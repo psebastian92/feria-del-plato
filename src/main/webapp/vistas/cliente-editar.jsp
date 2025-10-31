@@ -26,9 +26,6 @@
     <label>Apellido:</label>
     <input type="text" name="apellido" value="${cliente.apellido}" required>
 
-    <label>Edad:</label>
-    <input type="number" name="edad" value="${cliente.edad}" min="10" max="100" required>
-
     <label>Teléfono:</label>
     <input type="text" name="telefono" value="${cliente.telefono}">
 
@@ -36,7 +33,6 @@
     <select name="rol" required>
         <option value="Alumno" ${cliente.rol == 'Alumno' ? 'selected' : ''}>Alumno</option>
         <option value="Profesor" ${cliente.rol == 'Profesor' ? 'selected' : ''}>Profesor</option>
-        <option value="Padre" ${cliente.rol == 'Padre' ? 'selected' : ''}>Padre</option>
         <option value="Invitado" ${cliente.rol == 'Invitado' ? 'selected' : ''}>Invitado</option>
     </select>
 

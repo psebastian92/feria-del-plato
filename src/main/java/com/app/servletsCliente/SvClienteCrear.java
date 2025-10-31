@@ -20,7 +20,7 @@ public class SvClienteCrear extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        request.getRequestDispatcher("vistas/crearCliente.jsp").forward(request, response);
+        request.getRequestDispatcher("vistas/cliente-crear.jsp").forward(request, response);
     }
 
     // 🔹 Crear un nuevo cliente
@@ -30,22 +30,21 @@ public class SvClienteCrear extends HttpServlet {
 
         String nombre = request.getParameter("nombre");
         String apellido = request.getParameter("apellido");
-        int edad = Integer.parseInt(request.getParameter("edad"));
         String telefono = request.getParameter("telefono");
         String rol = request.getParameter("rol");         // Ej: Alumno / Profesor / Padre
         String detalle = request.getParameter("detalle"); // Ej: 5°B / Matemática
 
+        System.out.println("Detalle"+detalle);
         Cliente cli = new Cliente();
         cli.setNombre(nombre);
         cli.setApellido(apellido);
-        cli.setEdad(edad);
         cli.setTelefono(telefono);
         cli.setRol(rol);
         cli.setDetalle(detalle);
 
         try {
             control.crearCliente(cli);
-            response.sendRedirect("SvClienteListar"); // redirige al listado de clientes
+            response.sendRedirect("SvPedidoCrear"); // redirige al listado de agregar pedido
         } catch (Exception e) {
             request.setAttribute("error", e.getMessage());
             request.getRequestDispatcher("vistas/error.jsp").forward(request, response);

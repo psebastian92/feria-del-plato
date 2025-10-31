@@ -63,7 +63,6 @@ public class SvClienteEditar extends HttpServlet {
 
             cli.setNombre(nombre);
             cli.setApellido(apellido);
-            cli.setEdad(edad);
             cli.setTelefono(telefono);
             cli.setRol(rol);
             cli.setDetalle(detalle);

@@ -2,6 +2,7 @@ package com.app.logica;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import jakarta.persistence.*;
 
@@ -12,7 +13,7 @@ public class Pedido implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    private LocalDate fecha;
+    private LocalDateTime fechaHora;
     private int cantidad;
 
     @ManyToOne
@@ -23,8 +24,8 @@ public class Pedido implements Serializable {
 
     public Pedido() {}
 
-    public Pedido(LocalDate fecha, int cantidad, Cliente alumno, Producto producto) {
-        this.fecha = fecha;
+    public Pedido(LocalDateTime fechaHora, int cantidad, Cliente alumno, Producto producto) {
+        this.fechaHora = fechaHora;
         this.cantidad = cantidad;
         this.cliente = alumno;
         this.producto = producto;
@@ -32,8 +33,8 @@ public class Pedido implements Serializable {
 
     // Getters y Setters
     public int getId() { return id; }
-    public LocalDate getFecha() { return fecha; }
-    public void setFecha(LocalDate fecha) { this.fecha = fecha; }
+    public LocalDateTime getFechaHora() { return fechaHora; }
+    public void setFechaHora(LocalDateTime fechaHora) { this.fechaHora = fechaHora; }
     public int getCantidad() { return cantidad; }
     public void setCantidad(int cantidad) { this.cantidad = cantidad; }
     public Cliente getCliente() { return cliente; }

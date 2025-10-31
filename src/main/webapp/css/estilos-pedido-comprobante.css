@@ -1,0 +1,140 @@
+/* ====== ESTILOS BASE ====== */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f4f6f8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px 15px;
+}
+
+/* ====== TÍTULO ====== */
+h2 {
+  color: #222;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+h2::before {
+  content: "🧾";
+  font-size: 1.8rem;
+}
+
+/* ====== ALERTA ====== */
+.alert {
+  background-color: #d1f2d1;
+  color: #0c5e0c;
+  border: 1px solid #a7e4a7;
+  padding: 10px 18px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+}
+
+/* ====== COMPROBANTE ====== */
+.comprobante {
+  background: #fff;
+  text-align: left;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  margin-bottom: 25px;
+  max-width: 420px;
+  width: 100%;
+}
+
+.comprobante p {
+  margin: 6px 0;
+  font-size: 15px;
+  color: #333;
+}
+
+.comprobante strong {
+  color: #111;
+}
+
+h3 {
+  margin-top: 15px;
+  color: #007bff;
+}
+
+/* ====== LISTA DE PRODUCTOS ====== */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 5px 0;
+}
+
+li {
+  border-bottom: 1px solid #e0e0e0;
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+.total {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #000;
+  margin-top: 12px;
+  text-align: right;
+}
+
+/* ====== ACCIONES ====== */
+.acciones {
+  text-align: center;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+  margin-bottom: 10px;
+}
+
+button:hover {
+  background-color: #005fcc;
+}
+
+a {
+  text-decoration: none;
+  color: #007bff;
+  font-size: 15px;
+  margin: 0 8px;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 600px) {
+  body {
+    padding: 20px;
+  }
+
+  .comprobante {
+    padding: 20px;
+  }
+
+  button,
+  a {
+    display: block;
+    margin: 8px auto;
+  }
+}

@@ -18,7 +18,6 @@ public class Cliente implements Serializable {
     @Basic
     private String nombre;
     private String apellido;
-    private int edad;
     private String telefono;
 
     private String rol;     // Alumno, Profesor, Padre, Invitado...
@@ -27,10 +26,9 @@ public class Cliente implements Serializable {
     // 🔹 Constructores
     public Cliente() {}
 
-    public Cliente(String nombre, String apellido, int edad, String telefono, String rol, String detalle) {
+    public Cliente(String nombre, String apellido, String telefono, String rol, String detalle) {
         this.nombre = nombre;
         this.apellido = apellido;
-        this.edad = edad;
         this.telefono = telefono;
         this.rol = rol;
         this.detalle = detalle;
@@ -59,14 +57,6 @@ public class Cliente implements Serializable {
 
     public void setApellido(String apellido) {
         this.apellido = apellido;
-    }
-
-    public int getEdad() {
-        return edad;
-    }
-
-    public void setEdad(int edad) {
-        this.edad = edad;
     }
 
     public String getTelefono() {
